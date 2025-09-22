@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação de Bug - VLibras</title>
+    <style>
+        /* Estilos gerais para a página */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #0056b3;
+        }
+        code {
+            background: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .bug-explanation {
+            border: 2px solid #c00;
+            padding: 15px;
+            background-color: #ffebeb;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        /* =====================================================================
+        A CAUSA DO BUG ESTÁ AQUI!
+        
+        Esta Media Query aplica um estilo APENAS quando a largura da tela
+        é 1919 pixels ou menos.
+        
+        A regra `display: none !important;` força o widget do VLibras
+        a ficar invisível nessas condições.
+        =====================================================================
+        */
+        @media screen and (max-width: 1919px) {
+            /* O seletor '[vw-access-button]' é o usado pelo widget do VLibras */
+            [vw-access-button] {
+                display: none !important;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Página de Teste para o Bug do VLibras</h1>
+        <p>Esta página simula o cenário onde o widget de acessibilidade VLibras não é exibido em dispositivos ou janelas com largura menor que 1920px.</p>
+        
+        <h2>Instruções para o Teste</h2>
+        <ol>
+            <li><strong>Abra as Ferramentas de Desenvolvedor:</strong> Pressione a tecla `F12`.</li>
+            <li><strong>Ative o Modo Responsivo:</strong> Clique no ícone de celular/tablet (geralmente no canto superior esquerdo do painel do desenvolvedor).</li>
+            <li><strong>Simule uma tela grande:</strong> Na barra superior do modo responsivo, digite `1920` na largura (`width`). O ícone do VLibras deve aparecer no canto direito.</li>
+            <li><strong>Simule uma tela menor:</strong> Agora, altere a largura para `1919` ou qualquer valor menor (ex: `1366`). Observe que o ícone do VLibras **desaparece**.</li>
+        </ol>
+        
+        <div class="bug-explanation">
+            <h2>Por que o Bug Acontece?</h2>
+            <p>O desaparecimento é causado por uma regra de CSS específica neste arquivo. Dentro do código-fonte (no bloco <code>&lt;style&gt;</code>), existe uma Media Query que esconde o botão do VLibras (cujo seletor é <code>[vw-access-button]</code>) em qualquer tela com largura máxima de <code>1919px</code>.</p>
+            <p><strong>Para "corrigir" o bug,</strong> você pode editar este arquivo HTML e remover ou comentar o bloco <code>@media screen and (max-width: 1919px) { ... }</code> e salvar novamente.</p>
+        </div>
+
+        <p>Este é apenas um texto de exemplo para preencher a página e permitir que a tradução em LIBRAS seja testada quando o widget estiver visível. A acessibilidade digital é fundamental para garantir que todos os usuários possam navegar e interagir com o conteúdo da web sem barreiras.</p>
+    </div>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    </body>
+</html>
